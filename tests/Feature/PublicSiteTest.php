@@ -138,11 +138,19 @@ class PublicSiteTest extends TestCase
         $this->get(route('public.page', 'kontak'))->assertOk()->assertSee('https://share.google/1qFq51ITYcl8wqM9V', false);
     }
 
+    public function test_spmb_and_payment_confirmation_numbers_are_separate(): void
+    {
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+        $this->get(route('public.page', 'kontak'))->assertOk()
+            ->assertSee('WhatsApp SPMB')->assertSee('0898-9166-451')->assertSee('https://wa.me/628989166451?text=', false)
+            ->assertSee('Konfirmasi pembayaran')->assertSee('0858-1018-3161')->assertSee('https://wa.me/6285810183161?text=', false);
+    }
+
     public function test_whatsapp_inquiries_are_prefilled_per_unit_and_portal_is_not_promoted(): void
     {
         $this->seed(\Database\Seeders\DatabaseSeeder::class);
         $home = $this->get('/')->assertOk();
-        $home->assertSee('https://wa.me/6285810183161?text=', false)
+        $home->assertSee('https://wa.me/628989166451?text=', false)
             ->assertDontSee('data-finder', false)
             ->assertSee('Yang sering')
             ->assertSee('Tanya rincian biaya')
