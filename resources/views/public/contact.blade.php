@@ -10,6 +10,9 @@
     $maps = SocialLinks::maps($settings);
     $address = strtok((string) ($settings['contact_address'] ?? ''), "\n");
     $social = SocialLinks::social($settings);
+    $payUrl = (string) ($settings['payment_whatsapp_url'] ?? '');
+    $pay = preg_match('~^https://wa\.me/([0-9]{9,15})$~', $payUrl, $pm) ? $payUrl.'?text='.rawurlencode('Assalamu\'alaikum, saya ingin mengonfirmasi pembayaran.') : null;
+    $payDisplay = $pay && str_starts_with($pm[1], '62') ? implode('-', str_split('0'.substr($pm[1], 2), 4)) : null;
     $waDisplay = preg_match('~^https://wa\.me/62([0-9]{8,13})$~', (string) ($settings['whatsapp_url'] ?? ''), $m) ? implode('-', str_split('0'.$m[1], 4)) : null;
     $kid = collect(['smp-2', 'mi-3', 'sma-1'])->first(fn ($k) => is_file(public_path('assets/foto/siswa/'.$k.'.webp')));
     $kidSize = $kid ? getimagesize(public_path('assets/foto/siswa/'.$kid.'.webp')) : null;
@@ -33,6 +36,7 @@
     <div class="container">
         <div class="ia-contact-cards">
             @if($wa)<a class="ia-ccard ia-ccard-wa" href="{{ $wa }}" target="_blank" rel="noopener noreferrer"><span class="ia-ccard-icon">@include('public.partials.icon', ['name' => 'whatsapp', 'size' => 32])</span><strong>WhatsApp SPMB</strong><span>{{ $waDisplay ?? 'Chat admin' }}</span><em>Chat sekarang @include('public.partials.icon', ['name' => 'arrow', 'size' => 18])</em></a>@endif
+            @if($pay)<a class="ia-ccard" href="{{ $pay }}" target="_blank" rel="noopener noreferrer"><span class="ia-ccard-icon">@include('public.partials.icon', ['name' => 'wallet', 'size' => 32])</span><strong>Konfirmasi pembayaran</strong><span>{{ $payDisplay ?? 'Chat bagian keuangan' }}</span><em>Kirim bukti bayar @include('public.partials.icon', ['name' => 'arrow', 'size' => 18])</em></a>@endif
             @if($tel)<a class="ia-ccard" href="{{ $tel }}"><span class="ia-ccard-icon">@include('public.partials.icon', ['name' => 'phone', 'size' => 32])</span><strong>Telepon kantor</strong><span>{{ $phone }}</span><em>Telepon @include('public.partials.icon', ['name' => 'arrow', 'size' => 18])</em></a>@endif
             @if($maps)<a class="ia-ccard" href="{{ $maps }}" target="_blank" rel="noopener noreferrer"><span class="ia-ccard-icon">@include('public.partials.icon', ['name' => 'pin', 'size' => 32])</span><strong>Lokasi sekolah</strong><span>{{ $address }}</span><em>Petunjuk arah @include('public.partials.icon', ['name' => 'arrow', 'size' => 18])</em></a>@endif
             @if($visit)<a class="ia-ccard" href="{{ $visit }}" target="_blank" rel="noopener noreferrer"><span class="ia-ccard-icon">@include('public.partials.icon', ['name' => 'calendar', 'size' => 32])</span><strong>Kunjungi sekolah</strong><span>Senin–Jumat · 08.00–15.00 WIB</span><em>Atur jadwal @include('public.partials.icon', ['name' => 'arrow', 'size' => 18])</em></a>@endif

@@ -237,7 +237,7 @@ class Units
                 ['sun', 'Bimbingan baca Al-Qur\'an metode Tilawati'],
                 ['bed', 'Asrama putra & putri terpisah'],
             ],
-            'note' => 'Mondok wajib bagi siswa SMA dan bersifat pilihan bagi siswa SMP. Ma\'had Ad-Dirasah Al-Islamiyyah Ibnu Aqil (MDIIA). Kontak pendaftaran: 0856-8468-555 (WhatsApp) atau (0251) 8638879; pendaftaran online: 0858-1018-3161 (WhatsApp). Instagram: @ponpesibnuaqilputra dan @mdi.ibnuaqilputri.',
+            'note' => 'Mondok wajib bagi siswa SMA dan bersifat pilihan bagi siswa SMP. Ma\'had Ad-Dirasah Al-Islamiyyah Ibnu Aqil (MDIIA). Kontak pendaftaran: 0856-8468-555 (WhatsApp) atau (0251) 8638879; pendaftaran online: 0898-9166-451 (WhatsApp); konfirmasi pembayaran: 0858-1018-3161 (WhatsApp). Instagram: @ponpesibnuaqilputra dan @mdi.ibnuaqilputri.',
             'schedule' => 'Wajib bagi siswa SMA, pilihan bagi siswa SMP',
             'boarding' => 'Wajib untuk SMA, pilihan untuk SMP',
             'ekskul_style' => 'formal',
